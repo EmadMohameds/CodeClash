@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Arena | Coding Battle</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dark-mode">
+    <!-- Navbar -->
+    <nav id="mainNav" class="navbar">
+        <div class="nav-brand">⚔️ CODE ARENA</div>
+        <div class="nav-links">
+            <button id="navHomeBtn" class="nav-btn active">🏠 Home</button>
+            <button id="navLeaderboardBtn" class="nav-btn">🏆 Leaderboard</button>
+            <button id="navSpectateBtn" class="nav-btn">👁️ Spectate</button>
+        </div>
+        <div class="nav-right">
+            <div class="points-display" id="pointsDisplay">
+                <span class="points-icon">⭐</span>
+                <span id="pointsValue">0</span>
+                <span class="points-rank" id="rankDisplay">🥉 Bronze</span>
+            </div>
+            <div class="online-count" id="onlineCount">
+                <span class="online-icon">🟢</span>
+                <span id="onlineValue">0</span>
+            </div>
+            <button id="themeToggleNav" class="theme-btn-nav">☀️ Light</button>
+            <div id="userMenu" style="position: relative;">
+                <button id="authBtn" class="auth-btn">🔑 Sign Up</button>
+                <div id="userDropdown" class="dropdown-menu" style="display: none;">
+                    <button id="statsBtn" class="dropdown-item">📊 My Stats</button>
+                    <button id="signOutBtn" class="dropdown-item">🚪 Sign Out</button>
+                    <button id="deleteAccountBtn" class="dropdown-item danger">🗑️ Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Auth Modal -->
+        <div id="authModal" class="modal-overlay">
+            <div class="modal-box auth-modal">
+                <div class="auth-tabs">
+                    <button id="signupTab" class="auth-tab active">Sign Up</button>
+                    <button id="signinTab" class="auth-tab">Sign In</button>
+                </div>
+                
+                <!-- Sign Up Form - شكل جديد -->
+                <div id="signupForm" class="auth-form active">
+                    <h3>Create Account</h3>
+                    <input type="text" id="signupName" placeholder="Full Name">
+                    <input type="email" id="signupEmail" placeholder="Email">
+                    <input type="password" id="signupPassword" placeholder="Password">
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password">
+                    <button id="signupBtn" class="auth-submit">Sign Up</button>
+                    <div class="auth-divider">OR</div>
+                    <button id="googleSignupBtn" class="google-btn">🔵 Continue with Google</button>
+                    <div id="authError" class="auth-error"></div>
+                </div>
+                
+                <!-- Sign In Form -->
+                <div id="signinForm" class="auth-form">
+                    <h3>Welcome Back</h3>
+                    <input type="email" id="signinEmail" placeholder="Email" required>
+                    <input type="password" id="signinPassword" placeholder="Password" required>
+                    <div class="auth-links">
+                        <button id="forgotPasswordBtn" class="forgot-link">Forgot Password?</button>
+                    </div>
+                    <button id="signinBtn" class="auth-submit">Sign In</button>
+                    <div class="auth-divider">OR</div>
+                    <button id="googleSigninBtn" class="google-btn">🔵 Continue with Google</button>
+                    <div id="signinError" class="auth-error"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Modal -->
+        <div id="statsModal" class="modal-overlay">
+            <div class="modal-box stats-modal">
+                <h3>📊 My Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">🏆 Wins</div>
+                        <div class="stat-value" id="statWins">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">💔 Losses</div>
+                        <div class="stat-value" id="statLosses">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">⭐ Points</div>
+                        <div class="stat-value" id="statPoints">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">📈 Win Rate</div>
+                        <div class="stat-value" id="statWinRate">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">🏅 Rank</div>
+                        <div class="stat-value" id="statRank">🥉 Bronze</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">🎯 Total Points</div>
+                        <div class="stat-value" id="statTotalPoints">0</div>
+                    </div>
+                </div>
+                <button id="closeStatsModalBtn" class="modal-btn">Close</button>
+            </div>
+        </div>
+        
+        <!-- Home Page (Landing Page) -->
+        <div id="homePage" class="page active-page">
+            <div class="landing-container">
+                <div class="hero-section">
+                    <h1>⚔️ CODE ARENA</h1>
+                    <p class="tagline">Real-time coding battles against developers worldwide</p>
+                    <div class="hero-buttons">
+                        <button id="landingSignupBtn" class="hero-btn primary">🎮 Start Battling</button>
+                        <button id="landingSpectateBtn" class="hero-btn secondary">👁️ Watch Live</button>
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <h2>Why Code Arena?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Real-time Battles</h3>
+                            <p>Face opponents in live coding duels. First to solve wins!</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🌐</div>
+                            <h3>Multiple Languages</h3>
+                            <p>JavaScript, HTML, CSS - with more coming soon!</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🏆</div>
+                            <h3>Leaderboard</h3>
+                            <p>Climb the ranks and prove you're the best coder</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💬</div>
+                            <h3>Live Chat</h3>
+                            <p>Communicate with opponents during battles</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>3 Difficulty Levels</h3>
+                            <p>Easy, Medium, Hard - challenges for every skill level</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⭐</div>
+                            <h3>Points System</h3>
+                            <p>Earn points, unlock features, and rank up!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="winners-section">
+                    <h2>🏆 Last Tournament Winners 🏆</h2>
+                    <div class="winners-grid" id="tournamentWinners">
+                        <div class="winner-card gold"><div class="winner-rank">🥇 1st Place</div><div class="winner-name">Loading...</div><div class="winner-stats">Loading...</div></div>
+                        <div class="winner-card silver"><div class="winner-rank">🥈 2nd Place</div><div class="winner-name">Loading...</div><div class="winner-stats">Loading...</div></div>
+                        <div class="winner-card bronze"><div class="winner-rank">🥉 3rd Place</div><div class="winner-name">Loading...</div><div class="winner-stats">Loading...</div></div>
+                    </div>
+                    <div class="tournament-note">🔥 Weekly tournaments every Saturday! Sign up to participate.</div>
+                </div>
+
+                <div class="cta-section">
+                    <h2>Ready to Test Your Skills?</h2>
+                    <p>Join thousands of developers battling in real-time</p>
+                    <button id="ctaSignupBtn" class="cta-btn">⚔️ Create Free Account ⚔️</button>
+                </div>
+
+                <footer class="landing-footer">
+                    <div class="footer-links"><a href="#">About</a><a href="#">Rules</a><a href="#">FAQ</a><a href="#">Contact</a></div>
+                    <div class="copyright"><p>© 2026 Code Fighting Arena | All Rights Reserved</p><p>Developed by Emad Mohamed</p></div>
+                </footer>
+            </div>
+        </div>
+        
+        <!-- Lobby Page (After Login) -->
+        <div id="lobbyPage" class="page">
+            <div id="lobby">
+                <h1>⚔️ CODE ARENA ⚔️</h1>
+                <p>Welcome, <span id="welcomeUser">Guest</span>! Ready to battle?</p>
+                
+                <div class="shop-section">
+                    <button id="shopBtn" class="shop-btn">🛒 Shop & Unlock</button>
+                </div>
+                
+                <div class="input-group">
+                    <div class="language-select">
+                        <label>Choose your weapon:</label>
+                        <select id="language">
+                            <option value="javascript">⚡ JavaScript</option>
+                            <option value="html">🌐 HTML</option>
+                            <option value="css">🎨 CSS</option>
+                        </select>
+                    </div>
+                    <div class="difficulty-select">
+                        <label>Difficulty:</label>
+                        <select id="difficulty">
+                            <option value="easy">🌱 Easy</option>
+                            <option value="medium">⚡ Medium</option>
+                            <option value="hard">🔥 Hard</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="joinBtn">🔍 FIND MATCH</button>
+                <div id="waitingMsg"></div>
+            </div>
+        </div>
+        
+        <!-- Shop Modal -->
+        <div id="shopModal" class="modal-overlay">
+            <div class="modal-box shop-modal">
+                <h3>🛒 Unlock Features with Points</h3>
+                <div class="shop-items">
+                    <div class="shop-item" data-action="copyCode" data-cost="10">
+                        <div class="shop-item-icon">📋</div>
+                        <div class="shop-item-info">
+                            <div class="shop-item-name">Copy Opponent's Code</div>
+                            <div class="shop-item-desc">Copy the opponent's solution instantly</div>
+                        </div>
+                        <div class="shop-item-cost">10 ⭐</div>
+                        <button class="shop-buy-btn">Buy</button>
+                    </div>
+                    <div class="shop-item" data-action="skipRound" data-cost="15">
+                        <div class="shop-item-icon">⏭️</div>
+                        <div class="shop-item-info">
+                            <div class="shop-item-name">Skip Round</div>
+                            <div class="shop-item-desc">Skip current round (requires opponent)</div>
+                        </div>
+                        <div class="shop-item-cost">15 ⭐</div>
+                        <button class="shop-buy-btn">Buy</button>
+                    </div>
+                    <div class="shop-item" data-action="rematch" data-cost="20">
+                        <div class="shop-item-icon">🔄</div>
+                        <div class="shop-item-info">
+                            <div class="shop-item-name">Request Rematch</div>
+                            <div class="shop-item-desc">Play again with same opponent</div>
+                        </div>
+                        <div class="shop-item-cost">20 ⭐</div>
+                        <button class="shop-buy-btn">Buy</button>
+                    </div>
+                    <div class="shop-item" data-action="extraTime" data-cost="30">
+                        <div class="shop-item-icon">⏰</div>
+                        <div class="shop-item-info">
+                            <div class="shop-item-name">Extra Time</div>
+                            <div class="shop-item-desc">+30 seconds for current round</div>
+                        </div>
+                        <div class="shop-item-cost">30 ⭐</div>
+                        <button class="shop-buy-btn">Buy</button>
+                    </div>
+                </div>
+                <div class="user-points-shop">Your Points: <span id="shopPoints">0</span> ⭐</div>
+                <button id="closeShopModalBtn" class="modal-btn">Close</button>
+            </div>
+        </div>
+        
+        <!-- Leaderboard Page -->
+        <div id="leaderboardPage" class="page">
+            <div class="leaderboard-full">
+                <h1>🏆 LEADERBOARD 🏆</h1>
+                <div id="leaderboardFullList" class="leaderboard-full-list"></div>
+            </div>
+        </div>
+        
+        <!-- Spectate Page -->
+        <div id="spectatePage" class="page">
+            <div class="spectate-container">
+                <h1>👁️ SPECTATE MODE</h1>
+                <p>Watch live matches between players</p>
+                <div id="activeMatches" class="active-matches"><div class="no-matches">No active matches. Wait for players to start!</div></div>
+                <div class="spectate-tip">💡 Tip: Click on any match to watch in real-time</div>
+            </div>
+        </div>
+        
+        <!-- Battle Screen -->
+        <div id="battle" style="display:none;">
+            <div class="battle-actions-top">
+                <button id="rematchBtn" class="battle-action-btn" style="display:none;">🔄 Rematch</button>
+                <button id="skipRoundBtn" class="battle-action-btn" style="display:none;">⏭️ Skip Round</button>
+                <button id="copyCodeBtn" class="battle-action-btn" style="display:none;">📋 Copy Code</button>
+                <button id="exitBtn" class="exit-x">✕</button>
+            </div>
+            
+            <div class="battle-header">
+                <div class="timer-box"><div id="timer">03:00</div></div>
+                <div class="challenge-box">
+                    <h3>🎯 CHALLENGE</h3>
+                    <div id="challenge"></div>
+                    <div class="language-badge" id="langBadge"></div>
+                    <div class="difficulty-badge" id="diffBadge"></div>
+                </div>
+            </div>
+            
+            <div class="arena">
+                <div class="red">
+                    <h3>🔥 OPPONENT</h3>
+                    <div class="opponent-name" id="opponentName"></div>
+                    <div class="typing-indicator" id="opponentTyping"></div>
+                    <div class="score-circles" id="opponentCircles"><span class="circle"></span><span class="circle"></span><span class="circle"></span></div>
+                    <div id="opponentCode" class="code-box"></div>
+                    <div id="opponentStatus" class="status">⚔️ Fighting...</div>
+                </div>
+                <div class="blue">
+                    <h3>💙 YOU</h3>
+                    <div class="your-name" id="yourName"></div>
+                    <div class="score-circles" id="playerCircles"><span class="circle"></span><span class="circle"></span><span class="circle"></span></div>
+                    <div class="test-status" id="testStatus"><span id="testIndicator" class="test-not-done">⚪ Not tested yet</span></div>
+                    <textarea id="playerCode" class="code-box" placeholder="Write your code here..."></textarea>
+                    <div class="actions">
+                        <button id="runBtn" class="btn-test">▶️ TEST CODE</button>
+                        <button id="submitBtn" class="btn-submit" disabled>🏆 SUBMIT</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-section">
+                <div class="chat-header"><span>💬 CHAT</span><span class="emoji-picker-btn" id="emojiPickerBtn">😊</span></div>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Type a message or emoji..." maxlength="100">
+                    <button id="sendChatBtn">Send</button>
+                </div>
+                <div id="emojiPicker" class="emoji-picker" style="display:none;">
+                    <span>😀</span> <span>😂</span> <span>😍</span> <span>🤔</span> <span>😎</span>
+                    <span>🔥</span> <span>🎉</span> <span>💀</span> <span>❤️</span> <span>⚔️</span>
+                    <span>🏆</span> <span>💯</span> <span>🤝</span> <span>👏</span> <span>🙌</span>
+                </div>
+            </div>
+            
+            <div id="result" class="result-area"></div>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="testModal" class="modal-overlay"><div class="modal-box modal-wide"><h3 id="testModalTitle">🧪 TEST RESULT</h3><div id="testModalMessage" class="test-message"></div><div id="testErrorDetails" class="error-details"></div><button id="closeTestModalBtn" class="modal-btn">OK</button></div></div>
+    <div id="mustTestModal" class="modal-overlay"><div class="modal-box"><h3>⚠️ TEST REQUIRED</h3><p>You must test your code first before submitting!</p><button id="closeMustTestModalBtn" class="modal-btn">OK</button></div></div>
+    <div id="roundModal" class="modal-overlay"><div class="modal-box"><h3 id="roundModalTitle">🏆 ROUND RESULT</h3><div id="roundModalMessage"></div><div id="roundModalNextInfo" class="next-round-info"></div><button id="closeRoundModalBtn" class="modal-btn">CONTINUE</button></div></div>
+    <div id="solutionModal" class="modal-overlay"><div class="modal-box modal-wide"><h3>📖 CORRECT SOLUTION</h3><div class="code-wrapper-solution"><pre id="solutionCodeDisplay" class="solution-code"></pre></div><div class="timer-bar-container"><div class="timer-bar" id="solutionTimerBar"></div></div><p class="auto-close-text">Closing in 10 seconds...</p></div></div>
+    <div id="victoryModal" class="modal-overlay"><div class="modal-box"><button id="closeVictoryX" class="victory-close-x">✕</button><h2 id="victoryText">🏆 VICTORY! 🏆</h2><p id="victoryMessage">You are the champion!</p><button id="playAgainBtn" class="modal-btn">PLAY AGAIN</button><button id="exitVictoryBtn" class="modal-btn exit-victory">EXIT</button></div></div>
+    
+    <canvas id="confettiCanvas"></canvas>
+    
+    <audio id="winSound" src="/sounds/win.mp3" preload="auto"></audio>
+    <audio id="loseSound" src="/sounds/lose.mp3" preload="auto"></audio>
+    <audio id="submitSound" src="/sounds/submit.mp3" preload="auto"></audio>
+    <audio id="timerBeep" src="/sounds/timer-beep.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="/sounds/click.mp3" preload="auto"></audio>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+</body>
+</html>

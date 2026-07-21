@@ -1,0 +1,18 @@
+{
+  "Hamdy": {
+    "wins": 2,
+    "losses": 0,
+    "totalGames": 2,
+    "points": 3,
+    "totalPoints": 3,
+    "rank": "Bronze 🥉"
+  },
+  "Emad": {
+    "wins": 0,
+    "losses": 2,
+    "totalGames": 2,
+    "points": 1,
+    "totalPoints": 1,
+    "rank": "Bronze 🥉"
+  }
+}
